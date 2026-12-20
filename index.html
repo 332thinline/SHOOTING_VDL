@@ -264,14 +264,32 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
     <div class="card"><h4>露出を下げる</h4><p class="rt">ロックしたまま画面を下にドラッグすると暗くなります。光の素材は少し暗めに撮ると黒が締まり、加算・スクリーンで重ねやすくなります。</p></div>
   </div>
 
-  <h4 class="sub">素材づくりの例</h4>
+  <h4 class="sub">iPhoneでつくる3つの映像表現</h4>
+  <p class="rt" style="margin-bottom:12px">身近なものを撮るだけで、ジャンルの違う3つの映像素材が作れます。サンプル画像をクリックすると、仕上がりの方向性を動きで確認できます（教材内で描画したイメージです）。</p>
+  <div class="grid roles" id="feats">
+    <div class="card" data-feat="ambient"><div class="en">GLASS → AMBIENT</div><h4>グラス越しの撮影 → アンビエント</h4>
+      <div class="vid"><canvas width="480" height="270"></canvas><span class="play">▶ 動きを見る（4秒ループ）</span></div>
+      <p class="rl">撮り方</p><ol class="steps"><li>ワイングラスや水を入れたコップを、レンズのすぐ前にかざす</li><li>奥にイルミネーション・窓の光・スマホのライトなどを置く</li><li>グラスの縁をタップしてAE/AFロックし、背景の光をボカす</li><li>グラスをゆっくり回す・傾ける。動画30fpsかスローで30秒ほど撮る</li></ol>
+      <p class="rl">AEで仕上げる</p><p class="rt">ブラー（ガウス）でさらに柔らかく → グローで光をにじませる → 色合い・トライトーンで色を整える → タイムリマップで再生速度50%。ゆっくり変化する長めのループにし、BGMの静かな場面や背景に使う。</p></div>
+    <div class="card" data-feat="typo"><div class="en">PRINT → TYPOGRAPHY</div><h4>雑誌など活字のクローズアップ → タイポ</h4>
+      <div class="vid"><canvas width="480" height="270"></canvas><span class="play">▶ 動きを見る（4秒ループ）</span></div>
+      <p class="rl">撮り方</p><ol class="steps"><li>雑誌・新聞・看板・チラシの文字に、マクロ撮影や接写で寄る</li><li>斜めから光を当てて、紙の質感とインクのにじみを出す</li><li>文字の列に沿ってiPhoneをゆっくり横に滑らせる。ピントの合う範囲が狭いほど印象的になる</li><li>1文字だけ、1行だけ、と切り取り方を変えて何パターンも撮る</li></ol>
+      <p class="rl">AEで仕上げる</p><p class="rt">しきい値で白黒の活字にする → 反転で黒地に白文字 → ポスタリゼーション時間 8fpsでコマ送り感 → モーションタイルで反復。文字をルミナンスマットにして、文字の形の中に別の映像を見せることもできる。</p>
+      <p class="note" style="margin-top:8px">雑誌や新聞の誌面には著作権があります。文章・写真・ロゴがまとまって読める形では使わず、文字の形や質感の素材として抽象的に切り取るか、自分で書いた・刷った文字を撮影してください。</p></div>
+    <div class="card" data-feat="lines"><div class="en">ROAD → LIGHT LINES</div><h4>道路でスローシャッター → 光のライン</h4>
+      <div class="vid"><canvas width="480" height="270"></canvas><span class="play">▶ 動きを見る（4秒ループ）</span></div>
+      <p class="rl">撮り方</p><ol class="steps"><li>歩道橋や歩道など、安全な場所から車の流れを撮る。車道には出ない</li><li>手すりやスマホ三脚でiPhoneを完全に固定する</li><li>静止画：Live Photosで撮り、写真アプリの左上「LIVE」→「長時間露光」で光の線にする</li><li>動画：30fpsで1〜2分撮っておき、AEで光の線を作る</li></ol>
+      <p class="rl">AEで仕上げる</p><p class="rt">動画にエコー（エコーの数 8〜16、減衰 0.8、演算子 最大値）で光の線を伸ばす → レベル補正で道路を暗く沈める → グローで線を光らせる → 描画モード「加算」で他の映像に重ねる。</p></div>
+  </div>
+
+  <h4 class="sub">そのほかの素材づくりの例</h4>
   <div class="grid roles">
     <div class="card"><div class="en">BOKEH</div><h4>玉ボケ</h4><p class="rl">撮り方</p><p class="rt">手のひらや近くの物をタップしてAE/AFロック。そのままカメラを夜景やイルミネーションに向けると、ピントが近くに固定されたまま街の光が丸くボケる。</p><p class="rl">使い道</p><p class="rt">加算・スクリーンで重ねる光の素材（04 描画モード）</p></div>
-    <div class="card"><div class="en">LONG EXPOSURE</div><h4>光跡（静止画）</h4><p class="rl">撮り方</p><p class="rt">Live Photosをオンにして、車のライトや手持ちライトの動きを撮る。写真アプリで開き、左上の「LIVE」から「長時間露光」を選ぶ。手すりや三脚で固定する。</p><p class="rl">使い道</p><p class="rt">背景・光の素材。グローや輪郭抽出の元にする</p></div>
+    
     <div class="card"><div class="en">CAMERA MOVE</div><h4>光のブレ（動画）</h4><p class="rl">撮り方</p><p class="rt">夜の街灯やネオンを動画で撮りながら、iPhoneをゆっくり振る・回す。露出をロックして明るさを一定に保つ。</p><p class="rl">使い道</p><p class="rt">抽象的な光の動き。残像・万華鏡と相性が良い</p></div>
     <div class="card"><div class="en">SLOW MOTION</div><h4>湯気・水滴・インク</h4><p class="rl">撮り方</p><p class="rt">スローモーションで撮る。黒い布を背景に、横や後ろからライトを当てる（逆光）。スローは光を多く必要とするので、明るい場所で撮る。</p><p class="rl">使い道</p><p class="rt">加算・逆再生・ルミナンスマット（05 AE設定）</p></div>
     <div class="card"><div class="en">TIME-LAPSE</div><h4>雲・人の流れ・影</h4><p class="rl">撮り方</p><p class="rt">タイムラプスで10〜30分撮る。三脚や窓際に置いて、絶対に動かさない。</p><p class="rl">使い道</p><p class="rt">時間が流れる背景、ループ素材（06 書き出し）</p></div>
-    <div class="card"><div class="en">REFRACTION</div><h4>屈折・分光</h4><p class="rl">撮り方</p><p class="rt">レンズの前にガラスのコップ・ビー玉・ペットボトルをかざして光を撮る。レンズに触れないよう少し離す。</p><p class="rl">使い道</p><p class="rt">RGB分離・ミラーで加工する素材（03 シミュレーター）</p></div>
+    
     <div class="card"><div class="en">REFLECTION</div><h4>水たまりの反射</h4><p class="rl">撮り方</p><p class="rt">iPhoneを逆さに持ち、レンズを水面すれすれまで近づける。小さな水たまりでも、街並みが大きく映り込む。</p><p class="rl">使い道</p><p class="rt">上下反転して多重露光・ミラーに使う</p></div>
     <div class="card"><div class="en">MACRO</div><h4>錆・水滴・質感の接写</h4><p class="rl">撮り方</p><p class="rt">マクロ撮影に対応した機種は、被写体に近づくと自動で切り替わる。対応していない機種は少し離れて撮り、あとで拡大して使う。</p><p class="rl">使い道</p><p class="rt">乗算・オーバーレイで質感を重ねる</p></div>
     <div class="card"><div class="en">BLACK BACKGROUND</div><h4>黒背景で撮る</h4><p class="rl">撮り方</p><p class="rt">黒い布の前に被写体を置き、懐中電灯やもう1台のスマホのライトで被写体だけを照らす。露出を下げて背景を真っ黒にする。</p><p class="rl">使い道</p><p class="rt">透過素材のように加算・スクリーンで重ねられる</p></div>
@@ -637,6 +655,26 @@ function bg(x,w,h,a,b){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,
 function dot(x,px,py,r,col,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2);}
 const PAL=[[[255,170,80],[255,90,120],[120,200,255]],[[90,255,200],[80,140,255],[255,255,255]],[[255,60,60],[255,200,60],[60,255,120]]];
 const GEN={
+ ambient(x,w,h,t,v){x.fillStyle='#07070c';x.fillRect(0,0,w,h);x.globalCompositeOperation='lighter';const T=t*6.283;
+   const cols=[[255,150,70],[80,140,255],[255,80,160],[120,230,210],[255,220,140],[150,110,255]];
+   cols.forEach((c,i)=>{const px=w*(.5+.32*Math.sin(T+i*1.7)),py=h*(.5+.28*Math.cos(T*1+i*2.3)),r=w*(.28+.06*Math.sin(T+i));dot(x,px,py,r,c,.32);});
+   for(let k=0;k<6;k++){const c=hsl(k*55+t*360,.9,.6);x.strokeStyle=`rgba(${c},.18)`;x.lineWidth=w*.012;x.beginPath();x.ellipse(w*.5+Math.sin(T+k)*w*.04,h*.55,w*(.3+k*.025),h*(.42+k*.02),Math.sin(T)*.3,Math.PI*1.05,Math.PI*1.65);x.stroke();}
+   x.globalCompositeOperation='source-over';const g=x.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.7);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.fillRect(0,0,w,h);},
+ typo(x,w,h,t,v){x.fillStyle='#e9e4d8';x.fillRect(0,0,w,h);const words=['VISUAL','映像','LIGHT','光と影','DESIGN','TYPE','構図','LOOP'];
+   const fs=h*.34,lh=fs*1.05;x.textBaseline='middle';
+   for(let r=0;r<4;r++){x.font=`${r%2?700:900} ${fs}px "Hiragino Mincho ProN","Yu Mincho",serif`;const row=words.slice(r*2).concat(words).join('  ');const rw=x.measureText(row+'  ').width;const off=-((t*(r%2?-1:1)*rw*.25)%rw+rw)%rw;const y=h*.5+(r-1.5)*lh;
+     for(let k=0;k<3;k++){x.fillStyle=(r===1)?'#b3261e':'#151515';x.fillText(row,off+k*rw,y);}}
+   const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(233,228,216,.92)');g.addColorStop(.32,'rgba(233,228,216,0)');g.addColorStop(.68,'rgba(233,228,216,0)');g.addColorStop(1,'rgba(233,228,216,.92)');x.fillStyle=g;x.fillRect(0,0,w,h);
+   const s=x.createLinearGradient(0,0,w,0);s.addColorStop(0,'rgba(0,0,0,.18)');s.addColorStop(.5,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(255,240,210,.15)');x.fillStyle=s;x.fillRect(0,0,w,h);},
+ lines(x,w,h,t,v){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#060a18');g.addColorStop(.45,'#141a30');g.addColorStop(1,'#07080c');x.fillStyle=g;x.fillRect(0,0,w,h);
+   const vx=w*.5,vy=h*.4;x.fillStyle='#0b0c10';x.beginPath();x.moveTo(vx-w*.02,vy);x.lineTo(vx+w*.02,vy);x.lineTo(w*1.1,h);x.lineTo(-w*.1,h);x.closePath();x.fill();
+   x.globalCompositeOperation='lighter';
+   for(let i=0;i<14;i++){const right=i%2,lane=(i%7)/7,ex=right?w*(.55+lane*.55):w*(.45-lane*.55),col=right?[255,60,50]:[255,235,200];
+     x.lineCap='round';for(let p=0;p<2;p++){x.strokeStyle=`rgba(${col},${p?.9:.25})`;x.lineWidth=p?w*.004:w*.014;x.beginPath();x.moveTo(vx+(ex-vx)*.02,vy+(h-vy)*.02);x.quadraticCurveTo(vx+(ex-vx)*.5+Math.sin(i)*w*.02,vy+(h-vy)*.45,ex,h*1.02);x.stroke();}
+     const u=((t*(right?-1:1)*1.5+i*.137)%1+1)%1,f=u*u,px=vx+(ex-vx)*f,py=vy+(h-vy)*f;dot(x,px,py,w*(.01+.05*f),col,.8);}
+   for(let i=0;i<8;i++){const f=Math.pow((i+1)/8,1.6);dot(x,vx-(w*.62)*f,vy-(h*.22)*f,w*.02*(f+.3),[255,190,120],.7);dot(x,vx+(w*.62)*f,vy-(h*.22)*f,w*.02*(f+.3),[255,190,120],.7);}
+   x.globalCompositeOperation='source-over';},
+
  bokeh(x,w,h,t,v){const r=rng(11+v);bg(x,w,h,'#05060b','#10121c');x.globalCompositeOperation='lighter';
    for(let i=0;i<40;i++){const c=PAL[v][i%3],px=r()*w+Math.sin(t*6.283+i)*w*.01,py=r()*h,s=w*(.03+r()*.07);x.beginPath();x.arc(px,py,s,0,7);x.fillStyle=`rgba(${c},${.12+r()*.18+.05*Math.sin(t*6.283*2+i)})`;x.fill();x.strokeStyle=`rgba(${c},.25)`;x.lineWidth=w/400;x.stroke();}
    x.globalCompositeOperation='source-over';},
@@ -733,7 +771,12 @@ function buildSampling(){const box=$('#themes');
     th.card=c;
     new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting&&!th.drawn){th.drawn=true;GEN[th.id](ctxOf(th.cv),320,180,0,0);th.thumbs.forEach((tc,v)=>GEN[th.id](ctxOf(tc),160,90,.33*v+.1,v));ob.disconnect();}},{rootMargin:'200px'}).observe(c);
   });}
-function tickSampling(now){if(!playing)return;const th=playing,ph=((now-th.t0)/4000)%1,x=ctxOf(th.cv);x.save();GEN[th.id](x,320,180,ph,0);x.restore();}
+
+function buildFeats(){$$('#feats [data-feat]').forEach(card=>{const th={id:card.dataset.feat,cv:card.querySelector('canvas'),card,drawn:false};
+  new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){GEN[th.id](ctxOf(th.cv),480,270,.15,0);ob.disconnect();}},{rootMargin:'200px'}).observe(card);
+  card.querySelector('.vid').addEventListener('click',()=>{const lbl=card.querySelector('.play');if(playing===th){playing=null;lbl.textContent='▶ 動きを見る（4秒ループ）';return;}
+    if(playing)playing.card.querySelector('.play').textContent='▶ 動きを見る（4秒ループ）';playing=th;th.t0=performance.now();lbl.textContent='■ 停止';});});}
+function tickSampling(now){if(!playing)return;const th=playing,ph=((now-th.t0)/4000)%1,x=ctxOf(th.cv);x.save();GEN[th.id](x,th.cv.width,th.cv.height,ph,0);x.restore();}
 
 /* ---------- LAB ---------- */
 const lab={pipe:new Pipe(640,360),stages:[{fx:'rgb',p:defParams('rgb')},{fx:'none',p:{}}],src:0};
@@ -923,7 +966,7 @@ function loadPhotos(done){
   let n=0;PHOTO_DATA.forEach((d,i)=>{const im=new Image();im.onload=im.onerror=()=>{if(++n===PHOTO_DATA.length){PHOTO_DATA.forEach((_,j)=>addSource(PHOTO_NAMES[j]||('写真'+(j+1)),IMGS[j],'image'));addGenerated();done();}};IMGS[i]=im;im.src=d;});
 }
 const IMGS=[];
-buildIdea();buildSampling();buildLab();buildBlend();buildCalc();buildMixer();
+buildIdea();buildSampling();buildFeats();buildLab();buildBlend();buildCalc();buildMixer();
 loadPhotos(()=>{refreshSourceSelects();$('#labSrc').value=0;$('#blA').value=0;const tri=SOURCES.findIndex(s=>s.name.startsWith('光跡'));$('#blB').value=tri>=0?tri:Math.min(1,SOURCES.length-1);bl.b=+$('#blB').value;
   mix.layers[1].src=Math.min(1,SOURCES.length-1);mix.layers.forEach((L,i)=>syncLayer(i));buildAE();});
 let last=0;
