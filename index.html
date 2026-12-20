@@ -107,6 +107,7 @@ kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid var(-
 .roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .rl{margin:12px 0 2px;font-size:11px;letter-spacing:.12em;color:var(--ac2)}.rt{margin:0;font-size:13.5px;color:#cfccc5}
 #idea .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+h4.sub{font-size:15px;margin:26px 0 8px;color:var(--ac2)}
 footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 .calc{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
 .calc .big{font-size:34px;font-weight:700;color:var(--ac2);font-variant-numeric:tabular-nums;line-height:1}
@@ -138,7 +139,7 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
   <p class="lead">特撮・撮影・カメラマンのための映像制作講座。ディレクター・カメラマン・編集者として身につけた撮影技術を、VJ素材とミュージックビデオ（MV）の制作に生かします。<br>参考画像を見る → 仕組みを理解する → シミュレーターで試す → AEで再現する。</p>
   <div class="toc">
     <a href="#idea"><b>01 IDEA</b>MVのためのアイデア出しと撮影技術</a>
-    <a href="#sampling"><b>02 SAMPLING</b>日常から素材を撮る15テーマ</a>
+    <a href="#sampling"><b>02 SAMPLING</b>日常から素材を撮る15テーマとiPhone撮影</a>
     <a href="#lab"><b>03 LAB</b>2段エフェクトのシミュレーター</a>
     <a href="#blend"><b>04 BLEND</b>描画モードとマット</a>
     <a href="#ae"><b>05 AE SETTINGS</b>実機制作の参考プラン</a>
@@ -243,6 +244,46 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
     <tr><td>解像度</td><td>720p または 1080p で十分</td><td>制作物は720pで書き出すため4Kは不要</td></tr>
   </table>
   <p class="note">ほこりを舞い上げる、危険な場所で撮影するなどは不要です。線路・道路・高所での撮影は安全とルールを優先してください。</p>
+  <h3 id="iphone">iPhoneで素材をつくる</h3>
+  <p class="desc">高価な機材がなくても、iPhoneの標準カメラだけで加工に使える素材は十分に撮れます。大切なのは、撮る前の設定と、ピント・露出を自分で決めることです。</p>
+  <p class="note">設定の名前と場所はiOSのバージョンや機種で異なります。ここではiOS 26を前提にしています。</p>
+
+  <h4 class="sub">撮影前の設定（「設定」→「カメラ」）</h4>
+  <table>
+    <tr><th>項目</th><th>おすすめ</th><th>理由</th></tr>
+    <tr><td>フォーマット</td><td>互換性優先</td><td>H.264で保存され、AEやWindowsでもそのまま読み込みやすい。「高効率」（HEVC）は容量が小さいが、環境によって読み込めないことがある</td></tr>
+    <tr><td>ビデオ撮影</td><td>1080p HD／30fps</td><td>制作物は720pなので1080pで十分。容量と転送時間を抑えられる</td></tr>
+    <tr><td>HDRビデオ</td><td>オフ</td><td>AEの8bpcで扱ったときに、白っぽくなったり色が変わったりするのを防ぐ</td></tr>
+    <tr><td>オートFPS</td><td>オフ</td><td>暗い場所でフレームレートが勝手に下がるのを防ぐ</td></tr>
+    <tr><td>スロー撮影</td><td>1080p／240fps</td><td>湯気・水滴・インクの動きを細かく残せる</td></tr>
+  </table>
+
+  <h4 class="sub">基本の操作：ピントと露出を固定する</h4>
+  <div class="grid g2">
+    <div class="card"><h4>AE/AFロック</h4><p class="rt">画面の被写体を長押しすると「AE/AFロック」と表示され、ピントと露出が固定されます。撮影中に明るさが変わる「明滅」や、ピントの迷いを防げます。</p></div>
+    <div class="card"><h4>露出を下げる</h4><p class="rt">ロックしたまま画面を下にドラッグすると暗くなります。光の素材は少し暗めに撮ると黒が締まり、加算・スクリーンで重ねやすくなります。</p></div>
+  </div>
+
+  <h4 class="sub">素材づくりの例</h4>
+  <div class="grid roles">
+    <div class="card"><div class="en">BOKEH</div><h4>玉ボケ</h4><p class="rl">撮り方</p><p class="rt">手のひらや近くの物をタップしてAE/AFロック。そのままカメラを夜景やイルミネーションに向けると、ピントが近くに固定されたまま街の光が丸くボケる。</p><p class="rl">使い道</p><p class="rt">加算・スクリーンで重ねる光の素材（04 描画モード）</p></div>
+    <div class="card"><div class="en">LONG EXPOSURE</div><h4>光跡（静止画）</h4><p class="rl">撮り方</p><p class="rt">Live Photosをオンにして、車のライトや手持ちライトの動きを撮る。写真アプリで開き、左上の「LIVE」から「長時間露光」を選ぶ。手すりや三脚で固定する。</p><p class="rl">使い道</p><p class="rt">背景・光の素材。グローや輪郭抽出の元にする</p></div>
+    <div class="card"><div class="en">CAMERA MOVE</div><h4>光のブレ（動画）</h4><p class="rl">撮り方</p><p class="rt">夜の街灯やネオンを動画で撮りながら、iPhoneをゆっくり振る・回す。露出をロックして明るさを一定に保つ。</p><p class="rl">使い道</p><p class="rt">抽象的な光の動き。残像・万華鏡と相性が良い</p></div>
+    <div class="card"><div class="en">SLOW MOTION</div><h4>湯気・水滴・インク</h4><p class="rl">撮り方</p><p class="rt">スローモーションで撮る。黒い布を背景に、横や後ろからライトを当てる（逆光）。スローは光を多く必要とするので、明るい場所で撮る。</p><p class="rl">使い道</p><p class="rt">加算・逆再生・ルミナンスマット（05 AE設定）</p></div>
+    <div class="card"><div class="en">TIME-LAPSE</div><h4>雲・人の流れ・影</h4><p class="rl">撮り方</p><p class="rt">タイムラプスで10〜30分撮る。三脚や窓際に置いて、絶対に動かさない。</p><p class="rl">使い道</p><p class="rt">時間が流れる背景、ループ素材（06 書き出し）</p></div>
+    <div class="card"><div class="en">REFRACTION</div><h4>屈折・分光</h4><p class="rl">撮り方</p><p class="rt">レンズの前にガラスのコップ・ビー玉・ペットボトルをかざして光を撮る。レンズに触れないよう少し離す。</p><p class="rl">使い道</p><p class="rt">RGB分離・ミラーで加工する素材（03 シミュレーター）</p></div>
+    <div class="card"><div class="en">REFLECTION</div><h4>水たまりの反射</h4><p class="rl">撮り方</p><p class="rt">iPhoneを逆さに持ち、レンズを水面すれすれまで近づける。小さな水たまりでも、街並みが大きく映り込む。</p><p class="rl">使い道</p><p class="rt">上下反転して多重露光・ミラーに使う</p></div>
+    <div class="card"><div class="en">MACRO</div><h4>錆・水滴・質感の接写</h4><p class="rl">撮り方</p><p class="rt">マクロ撮影に対応した機種は、被写体に近づくと自動で切り替わる。対応していない機種は少し離れて撮り、あとで拡大して使う。</p><p class="rl">使い道</p><p class="rt">乗算・オーバーレイで質感を重ねる</p></div>
+    <div class="card"><div class="en">BLACK BACKGROUND</div><h4>黒背景で撮る</h4><p class="rl">撮り方</p><p class="rt">黒い布の前に被写体を置き、懐中電灯やもう1台のスマホのライトで被写体だけを照らす。露出を下げて背景を真っ黒にする。</p><p class="rl">使い道</p><p class="rt">透過素材のように加算・スクリーンで重ねられる</p></div>
+  </div>
+
+  <h4 class="sub">あると便利な道具</h4>
+  <p class="rt">スマホ用三脚・クリップ／黒い布／懐中電灯（またはもう1台のスマホ）／ガラスのコップ・ビー玉・ペットボトル／霧吹き／レンズを拭くクロス。どれも身近なもので揃います。</p>
+
+  <h4 class="sub">パソコンへの取り込み</h4>
+  <p class="rt">Macにはエアドロップで送ります。共有画面の「オプション」で「すべての写真データ」をオンにすると、元の品質のまま送れます。Windowsでは、USBケーブルでつないで「フォト」アプリなどから取り込みます。</p>
+  <p class="note">人の顔や車のナンバーが写る場所、道路や線路の近くでは、撮影する内容と安全に注意してください。</p>
+
 </div></section>
 
 <!-- 03 LAB -->
