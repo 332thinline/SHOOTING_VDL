@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
-<title>VISUAL DESIGN LAB — 特撮・撮影・カメラマンのための映像制作講座</title>
+<title>Shooting &amp; Visual Design Lab</title>
 <meta name="claude:search" content="A Japanese web course for camera and VFX students on visual design and video effects, starting with idea generation for music videos: shooting everyday footage, processing it in After Effects, and performing live in Resolume. It has an effect simulator with before/after compare, a blend mode lab, a 4-layer keyboard layer mixer, generated reference images, AE settings recipes, and a BPM loop calculator. Dark editorial design around night factory photos.">
 <style>
 :root{--bg:#141518;--bg2:#1c1e22;--bg3:#24272c;--line:#33373e;--tx:#e9e6df;--sub:#9a9ea6;--ac:#42e8d6;--ac2:#e7bb67;--warn:#ff7a6b}
@@ -17,7 +17,12 @@ nav a{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.08em;
 nav a:hover,nav a.on{color:var(--tx)}
 nav .brand{color:var(--tx);font-weight:700;letter-spacing:.14em;margin-right:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+header.top{padding:18px 4vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;line-height:1.75}
+header.top h1{font-size:clamp(20px,3vw,32px);line-height:1.2;margin:0;letter-spacing:0;font-weight:700}
+header.top small{color:var(--sub);font-size:13px}
+header.top .tools{display:flex;gap:8px}
+header.top button{min-height:40px;padding:8px 12px;font-size:15px}
+header.hero{padding:48px 0 56px;border-bottom:1px solid var(--line)}
 .kicker{font-size:12px;letter-spacing:.24em;color:var(--sub)}
 h1{font-size:clamp(44px,8vw,104px);line-height:.95;margin:18px 0 20px;letter-spacing:-.02em;font-weight:800}
 h1 span{color:var(--ac)}
@@ -121,8 +126,12 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 </style>
 </head>
 <body>
+<header class="top" id="top">
+  <div><small>VOL.02 / SHOOTING / v0.4.3</small><h1>SHOOTING &amp; VISUAL DESIGN LAB</h1><small>特撮・撮影・カメラマンのための映像制作講座 — 撮影した映像を加工・再構成し、演出素材に変える</small></div>
+  <div class="tools"><a href="https://332thinline.github.io/LIGHTING_VDL/" style="align-self:center;margin-right:6px">LIGHTING LAB →</a><button id="fullBtn">全画面</button></div>
+</header>
 <nav id="nav">
-  <a class="brand" href="#top">VISUAL DESIGN LAB</a>
+  <a class="brand" href="#top">SHOOTING &amp; VDL</a>
   <a href="#idea">01 アイデア</a>
   <a href="#sampling">02 撮影</a>
   <a href="#lab">03 シミュレーター</a>
@@ -132,9 +141,7 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
   <a href="#mixer">07 レイヤー合成</a>
 </nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="kicker">VISUAL DESIGN ACADEMY / VOL.02 — v0.4.3 rebuild</div>
-  <h1>VISUAL DESIGN<br><span>LAB</span></h1>
+<header class="hero"><div class="wrap">
   <p class="theme">撮影した映像を加工・再構成し、<br>演出素材に変える映像制作</p>
   <p class="lead">特撮・撮影・カメラマンのための映像制作講座。ディレクター・カメラマン・編集者として身につけた撮影技術を、VJ素材とミュージックビデオ（MV）の制作に生かします。<br>参考画像を見る → 仕組みを理解する → シミュレーターで試す → AEで再現する。</p>
   <div class="toc">
@@ -440,7 +447,7 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 </div></section>
 
 <footer><div class="wrap">
-  VISUAL DESIGN LAB — VISUAL DESIGN ACADEMY VOL.02 ／ 対になる教材：VOL.01 LIGHT DESIGN LAB（照明技師のための映像制作講座）<br>
+  SHOOTING &amp; VISUAL DESIGN LAB — VOL.02 ／ 対になる教材：<a href="https://332thinline.github.io/LIGHTING_VDL/">VOL.01 LIGHTING &amp; VISUAL DESIGN LAB</a>（照明技師のための映像制作講座）<br>
   撮影参考写真はリファレンスシートから収録。動きの参考と加工例は教材内で描画した生成イメージです。パーティクル・有料プラグイン・MIDIコントローラーは使用しません。
 </div></footer>
 
@@ -966,6 +973,7 @@ function loadPhotos(done){
   let n=0;PHOTO_DATA.forEach((d,i)=>{const im=new Image();im.onload=im.onerror=()=>{if(++n===PHOTO_DATA.length){PHOTO_DATA.forEach((_,j)=>addSource(PHOTO_NAMES[j]||('写真'+(j+1)),IMGS[j],'image'));addGenerated();done();}};IMGS[i]=im;im.src=d;});
 }
 const IMGS=[];
+{const fb=$('#fullBtn');if(fb)fb.onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement)d.exitFullscreen();else (e.requestFullscreen||e.webkitRequestFullscreen).call(e);}catch(err){}};}
 buildIdea();buildSampling();buildFeats();buildLab();buildBlend();buildCalc();buildMixer();
 loadPhotos(()=>{refreshSourceSelects();$('#labSrc').value=0;$('#blA').value=0;const tri=SOURCES.findIndex(s=>s.name.startsWith('光跡'));$('#blB').value=tri>=0?tri:Math.min(1,SOURCES.length-1);bl.b=+$('#blB').value;
   mix.layers[1].src=Math.min(1,SOURCES.length-1);mix.layers.forEach((L,i)=>syncLayer(i));buildAE();});
