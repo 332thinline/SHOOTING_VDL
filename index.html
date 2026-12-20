@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VISUAL DESIGN LAB — 特撮・撮影・カメラマンのための映像制作講座</title>
-<meta name="claude:search" content="A Japanese web course for camera and VFX students on visual design and video effects: shooting everyday footage, processing it in After Effects, and performing live in Resolume. It has an effect simulator with before/after compare, a blend mode lab, a 4-layer keyboard layer mixer, generated reference images, AE settings recipes, and a BPM loop calculator. Dark editorial design around night factory photos.">
+<meta name="claude:search" content="A Japanese web course for camera and VFX students on visual design and video effects, starting with idea generation for music videos: shooting everyday footage, processing it in After Effects, and performing live in Resolume. It has an effect simulator with before/after compare, a blend mode lab, a 4-layer keyboard layer mixer, generated reference images, AE settings recipes, and a BPM loop calculator. Dark editorial design around night factory photos.">
 <style>
 :root{--bg:#141518;--bg2:#1c1e22;--bg3:#24272c;--line:#33373e;--tx:#e9e6df;--sub:#9a9ea6;--ac:#42e8d6;--ac2:#e7bb67;--warn:#ff7a6b}
 *{box-sizing:border-box}
@@ -93,11 +93,24 @@ kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid var(-
 .bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--ac);width:0}
 .cue td input{width:100%;background:transparent;border:none;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 2px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:4px;align-content:start}
+.flow b{color:var(--ac);font-size:22px;line-height:1}.flow span{font-weight:600;font-size:14px}.flow em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.struct{display:grid;gap:6px}.srow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;font-size:13px}
+.srow span{display:block;font-size:11px;color:var(--sub)}.sbar{height:14px;background:var(--bg3);border-radius:3px;overflow:hidden}.sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.sidea{color:#cfccc5}@media(max-width:640px){.srow{grid-template-columns:90px minmax(0,1fr)}.sidea{grid-column:1/-1;padding-bottom:6px}}
+.ideacard{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ideacard div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:14px}
+.ideacard span{display:block;font-size:11px;color:var(--sub);letter-spacing:.1em}.ideacard b{font-size:17px}
+.theme{font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.45;margin:0 0 14px;border-left:3px solid var(--ac);padding-left:14px}
+.roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.rl{margin:12px 0 2px;font-size:11px;letter-spacing:.12em;color:var(--ac2)}.rt{margin:0;font-size:13.5px;color:#cfccc5}
+#idea .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 .calc{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
 .calc .big{font-size:34px;font-weight:700;color:var(--ac2);font-variant-numeric:tabular-nums;line-height:1}
 .calc .big small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:36px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:36px}
 .toc a{display:block;border:1px solid var(--line);border-radius:6px;padding:12px;text-decoration:none;color:var(--tx);font-size:13px;background:var(--bg2)}
 .toc a b{display:block;color:var(--ac);font-size:11px;letter-spacing:.18em;font-weight:500}
 .saved{display:grid;gap:8px;margin-top:8px}
@@ -108,7 +121,7 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 <body>
 <nav id="nav">
   <a class="brand" href="#top">VISUAL DESIGN LAB</a>
-  <a href="#course">01 講座</a>
+  <a href="#idea">01 アイデア</a>
   <a href="#sampling">02 撮影</a>
   <a href="#lab">03 シミュレーター</a>
   <a href="#blend">04 描画モード</a>
@@ -120,9 +133,10 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker">VISUAL DESIGN ACADEMY / VOL.02 — v0.4.3 rebuild</div>
   <h1>VISUAL DESIGN<br><span>LAB</span></h1>
-  <p class="lead">特撮・撮影・カメラマンのための映像制作講座。日常から素材を採集し、After Effectsで加工し、Resolumeでライブ演出する。<br>参考画像を見る → 仕組みを理解する → シミュレーターで試す → AEで再現する。</p>
+  <p class="theme">撮影した映像を加工・再構成し、<br>演出素材に変える映像制作</p>
+  <p class="lead">特撮・撮影・カメラマンのための映像制作講座。ディレクター・カメラマン・編集者として身につけた撮影技術を、VJ素材とミュージックビデオ（MV）の制作に生かします。<br>参考画像を見る → 仕組みを理解する → シミュレーターで試す → AEで再現する。</p>
   <div class="toc">
-    <a href="#course"><b>01 COURSE</b>全6回のカリキュラムと進捗</a>
+    <a href="#idea"><b>01 IDEA</b>MVのためのアイデア出しと撮影技術</a>
     <a href="#sampling"><b>02 SAMPLING</b>日常から素材を撮る15テーマ</a>
     <a href="#lab"><b>03 LAB</b>2段エフェクトのシミュレーター</a>
     <a href="#blend"><b>04 BLEND</b>描画モードとマット</a>
@@ -133,23 +147,81 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
   <p class="note" style="margin-top:24px">この教材はサーバー不要の単体HTMLです。読み込んだ撮影素材はブラウザ内だけで処理され、外部へ送信されません。撮影テーマの参考写真は「撮影素材リファレンス」から収録しています。動きの参考（4秒ループ）と加工例は教材内で描画した生成イメージです。</p>
 </div></header>
 
-<!-- 01 COURSE -->
-<section id="course"><div class="wrap">
-  <div class="sh"><span class="no">01 / COURSE</span></div>
-  <h2>授業カリキュラム<small>全6回・各90分（想定）／チェックはこのブラウザに保存されます</small></h2>
-  <div class="bar"><i id="progBar"></i></div>
-  <div class="note" id="progTxt"></div>
-  <div id="sessions"></div>
-  <h3>最終発表の条件</h3>
-  <table>
-    <tr><th>項目</th><th>条件</th></tr>
-    <tr><td>撮影素材</td><td>自分で撮影した素材を最低3種類使用する</td></tr>
-    <tr><td>ループ映像</td><td>AEで12〜24本制作（MP4・1280×720・30fps・4〜16秒）</td></tr>
-    <tr><td>必須の技法</td><td>描画モード・マスク・RGB分離・グリッチを含める</td></tr>
-    <tr><td>発表</td><td>音楽に合わせて3〜5分のライブ映像演出（Resolume・キーボード操作）</td></tr>
-    <tr><td>共同制作</td><td>照明技師向け講座（LIGHT DESIGN LAB）の学生と、撮影・映像制作・照明・映像オペレーターで役割分担</td></tr>
+<!-- 01 IDEA -->
+<section id="idea"><div class="wrap">
+  <div class="sh"><span class="no">01 / IDEA</span></div>
+  <h2>MVを作るための、VJ的アイデア出し<small>撮影した映像を加工・再構成し、演出素材に変える発想を鍛える</small></h2>
+  <p class="desc">MVは1曲・3〜5分の間、映像で曲を支え続けなければなりません。ひとつの思いつきやエフェクトだけでは、30秒で見飽きる映像になります。VJ制作では、少ない素材から何十種類もの映像を作り、曲の展開に合わせて切り替えます。そのために欠かせないのが、手を動かす前のアイデア出しです。この発想の訓練は、そのままMVの企画力になります。</p>
+
+  <h3>なぜアイデア出しが重要なのか</h3>
+  <div class="grid g2">
+    <div class="card"><div class="en">FROM SOUND</div><h4>曲から映像を発想する力</h4><p class="note" style="font-size:13.5px;color:#cfccc5">VJは音に反応する映像を常に考えます。リズムは切り替えや明滅、低音は画面の揺れや重さ、音色の硬さは輪郭の鋭さ、歌詞の温度は色。音を色・形・動きに翻訳する習慣が、曲に寄り添ったMVを生みます。</p></div>
+    <div class="card"><div class="en">VOLUME</div><h4>少ない素材から量を出す力</h4><p class="note" style="font-size:13.5px;color:#cfccc5">VJは1つの素材を合成・色・形・時間で加工し、何十本ものループにします。MVでも撮影日数や予算は限られます。1カットから展開できる引き出しがあれば、3〜5分を最後まで飽きさせずに構成できます。</p></div>
+    <div class="card"><div class="en">STRUCTURE</div><h4>曲の構成で強弱を設計する力</h4><p class="note" style="font-size:13.5px;color:#cfccc5">VJは曲の展開に合わせて映像の情報量を上げ下げします。最初から全力で見せると、サビで盛り上がりを作れません。イントロ・Aメロ・サビ・間奏ごとに「映像の強さ」を決めることが、MVの起伏になります。</p></div>
+    <div class="card"><div class="en">PLAN THE SHOOT</div><h4>撮る前に決める力</h4><p class="note" style="font-size:13.5px;color:#cfccc5">加工を前提に撮るか、そのまま見せるかで撮影内容は変わります。黒背景で撮る、逆光で撮る、固定で撮る。アイデア出しの結果が、そのまま撮影リスト（ショットリスト）になります。</p></div>
+  </div>
+
+    <h3>ディレクター・カメラマン・編集者の技術を、VJ素材に生かす</h3>
+  <p class="desc">撮影した映像は完成品ではなく、加工・再構成によって演出素材に変わる「原料」です。そしてその原料の質は、撮る段階でほぼ決まります。ディレクター・カメラマン・編集者として身につけた技術は、VJ素材を作るときにこそ生きます。逆にVJ素材づくりで鍛えた発想は、MVの現場でそのまま武器になります。</p>
+  <div class="grid roles">
+    <div class="card"><div class="en">DIRECTOR</div><h4>ディレクター：何を伝えるかを決める</h4>
+      <p class="rl">生かせる技術</p><p class="rt">曲の解釈、コンセプトと世界観、構成表・絵コンテ、素材の取捨選択</p>
+      <p class="rl">VJ素材では</p><p class="rt">1曲を通した色・質感・トーンを決め、素材のテーマをそろえる。どの場面にどの映像を当てるかを設計する</p>
+      <p class="rl">MVに返ってくる力</p><p class="rt">エフェクトに頼らず、曲の意味から映像を組み立てる企画力</p></div>
+    <div class="card"><div class="en">CAMERA</div><h4>カメラマン：加工で化ける素材を撮る</h4>
+      <p class="rl">生かせる技術</p><p class="rt">構図、露出、光の読み、レンズとピント、シャッタースピード、フレームレート、カメラワーク</p>
+      <p class="rl">VJ素材では</p><p class="rt">黒背景・逆光で合成しやすく撮る。露出を固定して輪郭抽出や二値化をきれいに効かせる。ボケやフレアを意図して作る。固定・一定速度でループしやすく撮る</p>
+      <p class="rl">MVに返ってくる力</p><p class="rt">加工しても破綻せず、加工で何倍にも表情が増える素材を撮る力</p></div>
+    <div class="card"><div class="en">EDITOR</div><h4>編集者：時間とリズムで再構成する</h4>
+      <p class="rl">生かせる技術</p><p class="rt">カット割り、尺とテンポ、つなぎ、音との同期、モンタージュ、色の流れ</p>
+      <p class="rl">VJ素材では</p><p class="rt">BPMに合ったループ尺、つなぎ目のないループ、素材の並べ方で意味を生む。逆再生・コマ落ち・時間差で時間そのものを再構成する</p>
+      <p class="rl">MVに返ってくる力</p><p class="rt">音ハメと緩急で、3〜5分を最後まで見せ切る構成力</p></div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>撮影・編集の技術</th><th>VJ素材での生かし方</th><th>関連する章</th></tr>
+    <tr><td>構図（対称・消失点・余白）</td><td>ミラー・万華鏡・タイルで幾何学的に展開しやすい</td><td>02 撮影／03 シミュレーター</td></tr>
+    <tr><td>露出とコントラストの制御</td><td>輪郭抽出・二値化・ルミナンスマットがきれいに効く</td><td>03 シミュレーター／05 AE設定</td></tr>
+    <tr><td>逆光・黒背景</td><td>加算・スクリーンで透過素材のように重ねられる</td><td>04 描画モード</td></tr>
+    <tr><td>ピントとボケのコントロール</td><td>光そのものを素材にし、レイヤーに奥行きを作る</td><td>02 撮影</td></tr>
+    <tr><td>シャッタースピード・フレームレート</td><td>光跡・スロー・残像の質が決まる</td><td>02 撮影／05 AE設定</td></tr>
+    <tr><td>カメラワーク（固定・一定速度）</td><td>シームレスループと合成がしやすくなる</td><td>06 書き出し</td></tr>
+    <tr><td>カット割り・尺</td><td>BPMに合わせたループ長、切り替えのタイミング</td><td>06 書き出し／07 レイヤー合成</td></tr>
+    <tr><td>カラー（色温度・グレーディング）</td><td>2色変換やトーンの統一で世界観をそろえる</td><td>03 シミュレーター／05 AE設定</td></tr>
   </table>
-  <div class="warnbox"><b>光過敏性への配慮</b>　強い明滅・ストロボ・赤の点滅は光過敏性発作の原因になります。全画面の明滅は1秒に3回以下、白黒反転の連続を避け、発表前に観客へ告知します。本教材のストロボ機能も1秒3回を上限にしています。</div>
+
+  <h3>アイデア出しの流れ</h3>
+  <div class="flow">
+    <div><b>1</b><span>曲を聴いて言葉にする</span><em>キーワード・色・温度・速度を書き出す。歌詞よりも音の印象から</em></div>
+    <div><b>2</b><span>曲の構成表を作る</span><em>イントロ・Aメロ・サビ…の秒数と、映像の強さを決める</em></div>
+    <div><b>3</b><span>素材を集める</span><em>02 撮影の15テーマから、曲に合う光・質感・動きを選ぶ</em></div>
+    <div><b>4</b><span>組み合わせで量を出す</span><em>素材×技法×色×動きを30案以上。良し悪しは判断しない</em></div>
+    <div><b>5</b><span>試作して確かめる</span><em>03 シミュレーターや短いループで、音に合わせて見る</em></div>
+    <div><b>6</b><span>絞り込み、割り振る</span><em>5〜8案に絞り、構成表の各場面に配置する</em></div>
+    <div><b>7</b><span>撮影リストに落とす</span><em>必要なカット・撮り方・機材を書き出す</em></div>
+  </div>
+
+  <h3>曲の構成と映像の強さ（例）</h3>
+  <p class="note">架空の4分の曲を想定した記入例です。バーの長さが映像の情報量・明るさ・切り替えの速さの目安です。</p>
+  <div class="struct" id="struct"></div>
+
+  <h3>アイデアカード</h3>
+  <p class="desc">素材・技法・色・動き・場面をランダムに組み合わせます。意外な組み合わせを発想のきっかけにしてください。気に入ったカードは保存できます（このブラウザ内のみ）。</p>
+  <div class="ideabox">
+    <div class="ideacard" id="ideaCard"></div>
+    <div class="row" style="margin-top:12px"><button class="pri" id="ideaDraw">カードを引く</button><button id="ideaKeep">保存</button><button id="ideaCopy">保存したカードをコピー</button><span class="note" id="ideaCount"></span></div>
+    <div class="saved" id="ideaList"></div>
+  </div>
+
+  <h3>よくある失敗</h3>
+  <table>
+    <tr><th>失敗</th><th>起きること</th><th>対策</th></tr>
+    <tr><td>エフェクトから考える</td><td>曲と関係のない「加工の見本市」になる</td><td>まず曲を言葉にし、そこから技法を選ぶ</td></tr>
+    <tr><td>全編をサビの強さにする</td><td>起伏がなく、サビで盛り上がらない</td><td>構成表で強さを決め、引く場面を作る</td></tr>
+    <tr><td>1案に早く決める</td><td>途中で行き詰まり、映像が単調になる</td><td>最初は量を出し、試作してから絞る</td></tr>
+    <tr><td>撮影してから考える</td><td>加工に使えない素材ばかりになる</td><td>アイデアを撮影リストにしてから撮る</td></tr>
+    <tr><td>強い明滅を多用する</td><td>見づらく、光過敏性発作の危険もある</td><td>全画面の明滅は1秒3回以下、事前に告知する</td></tr>
+  </table>
+
 </div></section>
 
 <!-- 02 SAMPLING -->
@@ -279,6 +351,7 @@ footer{padding:40px 0 80px;color:var(--sub);font-size:12px}
   <div class="sh"><span class="no">07 / LAYER MIXER</span></div>
   <h2>4レイヤー合成ミキサー<small>BASE・MASK・GLITCH・FX の4層をキーボードで操作</small></h2>
   <p class="desc">映像を重ねてライブで切り替える練習用です。各レイヤーに素材・エフェクト・描画モード・不透明度を設定し、キーボードで切り替えます。動画を読み込めばループ再生されます（<a href="#lab">03</a> の「読み込む」で追加した素材も選べます）。キー操作はこのセクションが画面に見えているときだけ有効です。</p>
+  <div class="warnbox"><b>光過敏性への配慮</b>　強い明滅・ストロボ・赤の点滅は光過敏性発作の原因になります。全画面の明滅は1秒に3回以下、白黒反転の連続を避け、発表前に観客へ告知します。本教材のストロボ機能も1秒3回を上限にしています。</div>
   <div class="labgrid">
     <div>
       <div class="stage" id="mixStage"><canvas id="mixOut" width="480" height="270"></canvas></div>
@@ -605,20 +678,6 @@ const VIS={};
 const io=new IntersectionObserver(es=>es.forEach(e=>VIS[e.target.id]=e.isIntersecting),{threshold:.05});
 ['lab','blend','mixer','sampling'].forEach(id=>io.observe(document.getElementById(id)));
 
-/* ---------- COURSE ---------- */
-const SESS=[
- ['VISUAL SAMPLING','日常から素材を採集する',['撮影設定（MF・WB・露出固定）を確認した','「日常の10カット」を撮影した（ボケ・反射・影を含む）','素材を720pに整理し、ファイル名を付けた']],
- ['COMPOSITING','描画モードとマスクで合成する',['描画モード8種類の違いをBLEND LABで比較した','ボケ・反射・影を使って二重露光を制作した','マスクとトラックマットで画面分割を制作した']],
- ['VISUAL EFFECTS','RGB分離・輪郭抽出・ミラー・グリッチ',['シミュレーターで2段エフェクトを試し、レシピを3つ保存した','AE設定プランからRGB分離と輪郭抽出を再現した','グリッチ（ディスプレイスメントマップ）を制作した']],
- ['LOOP DESIGN','12本のMP4ループ映像を制作',['BPMからループの長さを計算した','シームレスループ（ピンポン・クロスフェード）を作った','MP4・720p・30fpsで12本書き出した']],
- ['LIVE MIXING','4レイヤー合成とキーボード操作',['合成ミキサーで4レイヤーの役割を決めた','キーボード操作だけで1曲通して演出した','キューシートを作成した']],
- ['FINAL PERFORMANCE','Resolumeで3〜5分の作品発表',['Resolumeにクリップを配置しキーを割り当てた','本番PCで同時再生と明滅の安全を確認した','照明チームとリハーサルを行い発表した']],
-];
-function buildCourse(){const box=$('#sessions'),saved=store('prog')||{};
-  SESS.forEach((s,i)=>{const d=document.createElement('div');d.className='sess';d.innerHTML=`<div class="n">${String(i+1).padStart(2,'0')}</div><div><div class="en">${s[0]}</div><h4>${s[1]}</h4>${s[2].map((c,j)=>`<label class="chk"><input type="checkbox" data-k="${i}-${j}" ${saved[i+'-'+j]?'checked':''}>${c}</label>`).join('')}</div>`;box.appendChild(d);});
-  const upd=()=>{const cb=$$('#sessions input'),n=cb.filter(c=>c.checked).length;$('#progBar').style.width=(n/cb.length*100)+'%';$('#progTxt').textContent=`進捗 ${n} / ${cb.length}`;};
-  box.addEventListener('change',e=>{const o={};$$('#sessions input').forEach(c=>{if(c.checked)o[c.dataset.k]=1;});store('prog',o);upd();});upd();}
-
 /* ---------- SAMPLING ---------- */
 let playing=null;
 const CAPS=["フォーカスを外し、光の形や色を素材にする。", "シャッター速度を遅くして、光の動きを撮る。", "ガラスやプリズム越しに、ゆがみや分光を撮る。", "水たまり・鏡・ガラス・金属に映る風景を切り取る。", "光を画面に入れて、フレアやゴーストを発生させる。", "光と影の形、動き、リズムを撮る。", "逆光で空気中のほこりや粒子を撮る。", "窓の雨粒や濡れた路面など、水の質感を撮る。", "水面のゆらぎや光の模様（コースティクス）を撮る。", "水にインクや絵の具を落とし、混ざる動きを撮る。", "コーヒーやお湯、湯気の流れを逆光で撮る。", "錆、塗装の剥がれ、金属の質感をクローズアップ。", "街のモノや風景の一部を切り取り、構図で面白くする。", "建築や人工物の繰り返しやライン、パターンを撮る。", "人の動きや流れ、ブレを利用してリズムのある素材にする。"];
@@ -781,6 +840,27 @@ function tickMixer(now){const c=$('#mixOut'),x=ctxOf(c),w=c.width,h=c.height,t=(
     if(now-mix.flash<90){x.fillStyle='rgba(255,255,255,.8)';x.fillRect(0,0,w,h);}}
   lastBeat=bi;}
 
+/* ---------- IDEA ---------- */
+const STRUCT=[['イントロ','0:00–0:15',20,'玉ボケだけ。ゆっくりフォーカスが合う'],['Aメロ','0:15–0:45',40,'工場夜景＋湯気。固定カメラで静かに'],['Bメロ','0:45–1:05',55,'反射・水面を重ね、色を寄せていく'],['サビ','1:05–1:35',90,'輪郭抽出＋光跡。拍で切り替える'],['間奏','1:35–2:05',60,'万華鏡・ミラーで空間を組み替える'],['Aメロ2','2:05–2:35',45,'1番と同じ素材を別の色で'],['ラスサビ','2:35–3:30',100,'全素材を重ね、RGB分離とグリッチで頂点へ'],['アウトロ','3:30–4:00',25,'レイヤーを減らし、イントロのボケに戻る']];
+function buildIdea(){
+  $('#struct').innerHTML=STRUCT.map(r=>`<div class="srow"><div><b>${r[0]}</b><span>${r[1]}</span></div><div class="sbar"><i style="width:${r[2]}%"></i></div><div class="sidea">${r[3]}</div></div>`).join('');
+  const D={
+   素材:THEMES.map(t=>t.t).concat(['工場夜景','電柱と信号機','公衆電話ボックス','商店街','踏切','カラーコーン']),
+   技法:FX_KEYS.filter(k=>k!=='none').map(k=>FX[k].name).concat(['二重露光','スリットスキャン','ピンポンループ','光のにじみ','コマ落ち']),
+   色:['モノクロ','シアン×オレンジ','赤一色','ネオン','くすんだパステル','ネガ反転','夜の青','金色'],
+   動き:['ゆっくり溶ける','拍ごとに切り替わる','逆再生','止まる・動くの反復','回転し続ける','横に流れる','膨らんで消える','揺れる'],
+   場面:['イントロ','Aメロ','Bメロ','サビ','間奏','ラスサビ','アウトロ']};
+  const pick=a=>a[Math.floor(Math.random()*a.length)];let cur=null;
+  const show=()=>{$('#ideaCard').innerHTML=Object.keys(cur).map(k=>`<div><span>${k}</span><b>${cur[k]}</b></div>`).join('');};
+  const draw=()=>{cur={};Object.keys(D).forEach(k=>cur[k]=pick(D[k]));show();};
+  const txt=c=>Object.keys(c).map(k=>k+'：'+c[k]).join('／');
+  const list=()=>{const l=store('ideas')||[];$('#ideaCount').textContent=`保存 ${l.length}枚`;$('#ideaList').innerHTML=l.map((c,i)=>`<div class="it"><div class="h"><span>${txt(c).replace(/</g,'&lt;')}</span><button data-del="${i}">削除</button></div></div>`).reverse().join('');};
+  $('#ideaDraw').onclick=draw;
+  $('#ideaKeep').onclick=()=>{const l=store('ideas')||[];l.push(cur);store('ideas',l.slice(-50));list();};
+  $('#ideaList').onclick=e=>{const d=e.target.dataset.del;if(d===undefined)return;const l=store('ideas')||[];l.splice(+d,1);store('ideas',l);list();};
+  $('#ideaCopy').onclick=()=>{const l=store('ideas')||[];try{navigator.clipboard.writeText(l.map((c,i)=>(i+1)+'. '+txt(c)).join('\n')).then(()=>{$('#ideaCopy').textContent='コピーしました';setTimeout(()=>$('#ideaCopy').textContent='保存したカードをコピー',1500);}).catch(()=>{});}catch(e){}};
+  draw();list();}
+
 /* ---------- nav highlight ---------- */
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
 $$('section').forEach(s=>secIO.observe(s));
@@ -801,7 +881,7 @@ function loadPhotos(done){
   let n=0;PHOTO_DATA.forEach((d,i)=>{const im=new Image();im.onload=im.onerror=()=>{if(++n===PHOTO_DATA.length){PHOTO_DATA.forEach((_,j)=>addSource(PHOTO_NAMES[j]||('写真'+(j+1)),IMGS[j],'image'));addGenerated();done();}};IMGS[i]=im;im.src=d;});
 }
 const IMGS=[];
-buildCourse();buildSampling();buildLab();buildBlend();buildCalc();buildMixer();
+buildIdea();buildSampling();buildLab();buildBlend();buildCalc();buildMixer();
 loadPhotos(()=>{refreshSourceSelects();$('#labSrc').value=0;$('#blA').value=0;const tri=SOURCES.findIndex(s=>s.name.startsWith('光跡'));$('#blB').value=tri>=0?tri:Math.min(1,SOURCES.length-1);bl.b=+$('#blB').value;
   mix.layers[1].src=Math.min(1,SOURCES.length-1);mix.layers.forEach((L,i)=>syncLayer(i));buildAE();});
 let last=0;
